@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cpi33yr6wpxd8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucixa"]
+size = Vector2(60, 60)
+
+[node name="PushBlock" type="RigidBody2D" unique_id=1598414436 groups=["push_block"]]
+gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 15.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=584518064]
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+color = Color(0.54509807, 0.3529412, 0.16862746, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1262787278]
+scale = Vector2(1e-05, 1e-05)
+shape = SubResource("RectangleShape2D_ucixa")

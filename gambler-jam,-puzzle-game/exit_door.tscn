@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://j6brjjykp0ib"]
+
+[ext_resource type="Script" uid="uid://nq0lq2xpysir" path="res://exit_door.gd" id="1_7sac5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucixa"]
+size = Vector2(64, 64)
+
+[node name="ExitDoor" type="Area2D" unique_id=1994018484]
+script = ExtResource("1_7sac5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1307280520]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+color = Color(0.4745098, 0, 0.06666667, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=614906388]
+shape = SubResource("RectangleShape2D_ucixa")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
