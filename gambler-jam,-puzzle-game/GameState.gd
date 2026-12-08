@@ -1,5 +1,4 @@
 extends Node
-
 signal live_changed(new_lives: int)
 signal anger_changed(new_anger: int)
 

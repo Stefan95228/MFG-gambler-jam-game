@@ -6,22 +6,37 @@
 [ext_resource type="PackedScene" uid="uid://vtjo5tvymksb" path="res://floor_switch.tscn" id="4_7mycd"]
 [ext_resource type="PackedScene" uid="uid://j6brjjykp0ib" path="res://exit_door.tscn" id="5_272bh"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucixa"]
+size = Vector2(1143, 42)
+
 [node name="Main" type="Node2D" unique_id=1561933601]
 
 [node name="Player" parent="." unique_id=1859754852 instance=ExtResource("1_ig7tw")]
-position = Vector2(560, 320)
+position = Vector2(180, 412)
 
 [node name="Hazard" parent="." unique_id=1550488391 instance=ExtResource("2_0xm2m")]
-position = Vector2(727, 302)
+position = Vector2(425, 403)
 
 [node name="PushBlock" parent="." unique_id=1598414436 instance=ExtResource("3_lquwl")]
-position = Vector2(425, 315)
+position = Vector2(743, 414)
 
 [node name="FloorSwitch" parent="." unique_id=1943997512 instance=ExtResource("4_7mycd")]
-position = Vector2(438, 213)
+position = Vector2(873, 414)
 
 [node name="ExitDoor" parent="." unique_id=1994018484 instance=ExtResource("5_272bh")]
-position = Vector2(526, 218)
+position = Vector2(1012, 416)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=80748273]
+position = Vector2(128, 444)
+
+[node name="ColorRect" type="ColorRect" parent="Floor" unique_id=1883213679]
+offset_left = -126.0
+offset_right = 1013.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1943933476]
+position = Vector2(447.5, 20)
+shape = SubResource("RectangleShape2D_ucixa")
 
 [connection signal="switch_activated" from="FloorSwitch" to="ExitDoor" method="open_door"]
 [connection signal="switch_deactivated" from="FloorSwitch" to="ExitDoor" method="close_door"]
