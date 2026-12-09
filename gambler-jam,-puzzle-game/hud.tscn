@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dwk0bx4ktxpju"]
+
+[ext_resource type="Script" uid="uid://dn8muq07y4vei" path="res://hud.gd" id="1_37p78"]
+
+[node name="HUD" type="CanvasLayer" unique_id=69786165]
+script = ExtResource("1_37p78")
+
+[node name="liveslabel" type="Label" parent="." unique_id=881853471]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 60.0
+offset_bottom = 39.0
+theme_override_font_sizes/font_size = 24
+
+[node name="angerlabel" type="Label" parent="." unique_id=2009785996]
+offset_left = 20.0
+offset_top = 52.0
+offset_right = 60.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 24
+
+[node name="quotelabel" type="Label" parent="." unique_id=1670088051]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 51.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="UI" type="Control" parent="." unique_id=135021816]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

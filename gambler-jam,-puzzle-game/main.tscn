@@ -1,42 +1,106 @@
-[gd_scene format=3 uid="uid://c3akxfknmalsy"]
+[gd_scene format=4 uid="uid://c3akxfknmalsy"]
 
 [ext_resource type="PackedScene" uid="uid://drofpsb4bnw7k" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://cn837mo6fljnl" path="res://Assets/background/1_Background-paralax.png" id="1_kek77"]
 [ext_resource type="PackedScene" uid="uid://c85fsoyfopxl5" path="res://hazard.tscn" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://d1s8kfgx4iik5" path="res://Assets/background/2_Background-paralax.png" id="2_4c57u"]
+[ext_resource type="Texture2D" uid="uid://bkrqlsherulx1" path="res://Assets/background/3_Background-paralax.png" id="3_efxa6"]
 [ext_resource type="PackedScene" uid="uid://cpi33yr6wpxd8" path="res://push_block.tscn" id="3_lquwl"]
 [ext_resource type="PackedScene" uid="uid://vtjo5tvymksb" path="res://floor_switch.tscn" id="4_7mycd"]
+[ext_resource type="Texture2D" uid="uid://b2xwpowxfwcvx" path="res://Assets/background/4_Background-paralax.png" id="4_dg77c"]
 [ext_resource type="PackedScene" uid="uid://j6brjjykp0ib" path="res://exit_door.tscn" id="5_272bh"]
+[ext_resource type="Texture2D" uid="uid://feasb1dxr8w1" path="res://Assets/ground_tileset.png" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://bmqswfvrqejgo" path="res://companion.tscn" id="11_dg77c"]
+[ext_resource type="PackedScene" uid="uid://dwk0bx4ktxpju" path="res://hud.tscn" id="12_ycdy4"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucixa"]
-size = Vector2(1143, 42)
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_efxa6"]
+texture = ExtResource("10_4c57u")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -0.6611681, 8, -0.6611681, 8, 8, -8, 8, -8, -1.6202564)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -0.6611681, 8, -0.6611681, 8, 8, -8, 8, -8, -1.6202564)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_ucixa"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_efxa6")
 
 [node name="Main" type="Node2D" unique_id=1561933601]
 
+[node name="Background" type="Node2D" parent="." unique_id=467757269]
+z_index = -10
+
+[node name="Layer1_far" type="Parallax2D" parent="Background" unique_id=962308816]
+scroll_scale = Vector2(0.1, 0)
+repeat_size = Vector2(1280, 0)
+
+[node name="background-parallax1" type="Sprite2D" parent="Background/Layer1_far" unique_id=1693099083]
+scale = Vector2(2, 2)
+texture = ExtResource("1_kek77")
+centered = false
+
+[node name="Layer2_midfar" type="Parallax2D" parent="Background" unique_id=26209906]
+scroll_scale = Vector2(0.25, 0)
+repeat_size = Vector2(1280, 0)
+
+[node name="background-parallax2" type="Sprite2D" parent="Background/Layer2_midfar" unique_id=533049053]
+scale = Vector2(2, 2)
+texture = ExtResource("2_4c57u")
+centered = false
+
+[node name="Layer3_midnear" type="Parallax2D" parent="Background" unique_id=361146734]
+scroll_scale = Vector2(0.5, 0)
+repeat_size = Vector2(1280, 0)
+
+[node name="background-parallex3" type="Sprite2D" parent="Background/Layer3_midnear" unique_id=844222744]
+scale = Vector2(2, 2)
+texture = ExtResource("3_efxa6")
+centered = false
+
+[node name="Layer4_near" type="Parallax2D" parent="Background" unique_id=2147215388]
+scroll_scale = Vector2(0.8, 0)
+repeat_size = Vector2(1280, 0)
+
+[node name="background-parallex4" type="Sprite2D" parent="Background/Layer4_near" unique_id=2072541451]
+scale = Vector2(2, 2)
+texture = ExtResource("4_dg77c")
+centered = false
+
 [node name="Player" parent="." unique_id=1859754852 instance=ExtResource("1_ig7tw")]
-position = Vector2(180, 412)
+position = Vector2(182, 350)
 
 [node name="Hazard" parent="." unique_id=1550488391 instance=ExtResource("2_0xm2m")]
-position = Vector2(425, 403)
+position = Vector2(430, 364)
 
 [node name="PushBlock" parent="." unique_id=1598414436 instance=ExtResource("3_lquwl")]
-position = Vector2(743, 414)
+position = Vector2(925, 329)
 
 [node name="FloorSwitch" parent="." unique_id=1943997512 instance=ExtResource("4_7mycd")]
-position = Vector2(873, 414)
+position = Vector2(1251, 376)
 
 [node name="ExitDoor" parent="." unique_id=1994018484 instance=ExtResource("5_272bh")]
-position = Vector2(1012, 416)
+position = Vector2(1444, 330)
 
-[node name="Floor" type="StaticBody2D" parent="." unique_id=80748273]
-position = Vector2(128, 444)
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2139799570]
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAAAAAkAAAAAAAEAAAABAAkAAAABAAEAAAACAAkAAAACAAEAAAADAAkAAAAAAAEAAAAEAAkAAAABAAEAAAAFAAkAAAACAAEAAAAGAAkAAAADAAEAAAAHAAkAAAAAAAEAAAAIAAkAAAABAAEAAAAJAAkAAAACAAEAAAAKAAkAAAADAAEAAAALAAkAAAAAAAEAAAAMAAkAAAABAAEAAAANAAkAAAACAAEAAAAOAAkAAAADAAEAAAAPAAkAAAAAAAEAAAAQAAkAAAAAAAEAAAARAAkAAAABAAEAAAASAAkAAAACAAEAAAATAAkAAAADAAEAAAAUAAkAAAABAAEAAAAVAAkAAAACAAEAAAAWAAkAAAADAAEAAAAXAAkAAAAAAAEAAAAYAAkAAAABAAEAAAAZAAkAAAACAAEAAAAaAAkAAAADAAEAAAAbAAgAAAAAAAAAAAAbAAkAAAAAAAEAAAAcAAgAAAABAAAAAAAcAAkAAAABAAEAAAAdAAgAAAACAAAAAAAdAAkAAAACAAEAAAAeAAgAAAADAAAAAAAeAAkAAAADAAEAAAAQAAgAAAAAAAAAAAARAAgAAAABAAAAAAASAAgAAAACAAAAAAATAAgAAAADAAAAAAAiAAgAAAADAAAAAAAiAAkAAAADAAEAAAAjAAgAAAABAAAAAAAjAAkAAAABAAEAAAAkAAgAAAACAAAAAAAkAAkAAAACAAEAAAAlAAgAAAADAAAAAAAlAAkAAAADAAEAAAAfAAgAAAAAAAAAAAAfAAkAAAAAAAEAAAAgAAgAAAABAAAAAAAgAAkAAAABAAEAAAAhAAgAAAACAAAAAAAhAAkAAAACAAEAAAAmAAgAAAAAAAAAAAAmAAkAAAAAAAEAAAAnAAgAAAABAAAAAAAnAAkAAAABAAEAAAAoAAgAAAACAAAAAAAoAAkAAAACAAEAAAApAAgAAAADAAAAAAApAAkAAAADAAEAAAAqAAgAAAAAAAAAAAAqAAkAAAAAAAEAAAArAAgAAAABAAAAAAArAAkAAAABAAEAAAAsAAgAAAACAAAAAAAsAAkAAAACAAEAAAAtAAgAAAADAAAAAAAtAAkAAAADAAEAAAAuAAgAAAAAAAAAAAAuAAkAAAAAAAEAAAAvAAgAAAABAAAAAAAvAAkAAAABAAEAAAAwAAgAAAACAAAAAAAwAAkAAAACAAEAAAAxAAgAAAAAAAAAAAAxAAkAAAAAAAEAAAAyAAgAAAABAAAAAAAyAAkAAAABAAEAAAAzAAgAAAACAAAAAAAzAAkAAAACAAEAAAA0AAgAAAADAAAAAAA0AAkAAAADAAEAAAAAAAgAAAAAAAAAAAABAAgAAAABAAAAAAACAAgAAAAAAAAAAAADAAgAAAABAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAABAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAABAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAABAAAAAAAKAAgAAAAAAAAAAAALAAgAAAABAAAAAAAMAAgAAAAAAAAAAAANAAgAAAABAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAABAAAAAAASAAcAAAAAAAAAAAATAAcAAAABAAAAAAAUAAgAAAAAAAAAAAAVAAgAAAABAAAAAAAWAAgAAAAAAAAAAAAXAAgAAAABAAAAAAAYAAgAAAAAAAAAAAAZAAgAAAAAAAAAAAAaAAgAAAABAAAAAAAdAAcAAAAAAAAAAAAeAAcAAAABAAAAAAAhAAcAAAAAAAAAAAAiAAcAAAABAAAAAAAkAAcAAAAAAAAAAAAlAAcAAAABAAAAAAAoAAcAAAAAAAAAAAApAAcAAAABAAAAAAAsAAcAAAAAAAAAAAAtAAcAAAABAAAAAAAwAAcAAAABAAAAAAAzAAcAAAABAAAAAAA0AAcAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_ucixa")
 
-[node name="ColorRect" type="ColorRect" parent="Floor" unique_id=1883213679]
-offset_left = -126.0
-offset_right = 1013.0
-offset_bottom = 40.0
+[node name="Companion" parent="." unique_id=1617032209 instance=ExtResource("11_dg77c")]
+position = Vector2(102, 270)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1943933476]
-position = Vector2(447.5, 20)
-shape = SubResource("RectangleShape2D_ucixa")
+[node name="HUD" parent="." unique_id=69786165 instance=ExtResource("12_ycdy4")]
 
 [connection signal="switch_activated" from="FloorSwitch" to="ExitDoor" method="open_door"]
 [connection signal="switch_deactivated" from="FloorSwitch" to="ExitDoor" method="close_door"]

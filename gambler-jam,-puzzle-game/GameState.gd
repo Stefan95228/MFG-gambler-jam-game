@@ -56,7 +56,6 @@ func complete_level() -> void:
 
 	lives += 1
 	live_changed.emit(lives)
-	anger_level = maxi(anger_level - 1, 1)
 	anger_changed.emit(anger_level)
 	current_level += 1
 

@@ -1,5 +1,6 @@
 extends CharacterBody2D
 @export var push_force: float = 150.0
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 
 const Speed = 300.0
@@ -7,6 +8,13 @@ const JUMP_VELOCITY = -450.0
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
+	
+	if direction < 0: anim.flip_h = false
+	if direction > 0: anim.flip_h = true
+	
+	if not is_on_floor(): anim.play("jump")
+	elif direction != 0: anim.play("walk")
+	else: anim.stop()
 	
 	velocity.x = direction * Speed
 	

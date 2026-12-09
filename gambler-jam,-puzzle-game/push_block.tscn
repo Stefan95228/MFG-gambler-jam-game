@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cpi33yr6wpxd8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ucixa"]
-size = Vector2(60, 60)
+size = Vector2(59, 58)
 
 [node name="PushBlock" type="RigidBody2D" unique_id=1598414436 groups=["push_block"]]
 lock_rotation = true
@@ -15,4 +15,5 @@ offset_bottom = 30.0
 color = Color(0.54509807, 0.3529412, 0.16862746, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1262787278]
+position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_ucixa")

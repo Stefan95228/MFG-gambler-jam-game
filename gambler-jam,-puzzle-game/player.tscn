@@ -1,21 +1,86 @@
 [gd_scene format=3 uid="uid://drofpsb4bnw7k"]
 
 [ext_resource type="Script" uid="uid://b3yewcc4egrt4" path="res://player.gd" id="1_4flbx"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_1strq"]
-size = Vector3(64, 64, 1)
+[ext_resource type="Texture2D" uid="uid://daa127x5vp8w3" path="res://Assets/MC_jump-Sheet.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://crb5lc0tngb0k" path="res://Assets/MC_walking.png" id="3_hqtel"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kdqij"]
-size = Vector2(6400000.5, 6400000.5)
+size = Vector2(4600000, 16100002)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jxqw"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw050"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b26j0"]
+atlas = ExtResource("3_hqtel")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
+atlas = ExtResource("3_hqtel")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
+atlas = ExtResource("3_hqtel")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivps1"]
+atlas = ExtResource("3_hqtel")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ucixa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jxqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw050")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b26j0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ghd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvl01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivps1")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 7.0
+}]
 
 [node name="Player" type="CharacterBody2D" unique_id=1859754852 groups=["player"]]
 script = ExtResource("1_4flbx")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=402402631]
-mesh = SubResource("BoxMesh_1strq")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=713073129]
-position = Vector2(-9.536743e-07, 4.7683716e-07)
+position = Vector2(-2.9999998, 0.49999905)
 scale = Vector2(1e-05, 1e-05)
 shape = SubResource("RectangleShape2D_kdqij")
 
@@ -23,3 +88,10 @@ shape = SubResource("RectangleShape2D_kdqij")
 position = Vector2(0, -40)
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1887189149]
+texture_filter = 1
+position = Vector2(0, -4)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_ucixa")
+animation = &"jump"
