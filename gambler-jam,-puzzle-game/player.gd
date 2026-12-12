@@ -1,5 +1,5 @@
 extends CharacterBody2D
-@export var push_force: float = 150.0
+@export var push_force: float = 200.0
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 
@@ -25,6 +25,11 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	move_and_slide()
+		
+	var cam := get_viewport().get_camera_2d()
+	if cam:
+		global_position.x = clampf(global_position.x, cam.limit_left + 24.0, cam.limit_right - 24.0)
+
 	
 	for i in get_slide_collision_count():
 		var collision := get_slide_collision(i)

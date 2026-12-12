@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Gambler jam, puzzle game"
-run/main_scene="uid://c3akxfknmalsy"
+run/main_scene="uid://cc0u7ykgswhqj"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

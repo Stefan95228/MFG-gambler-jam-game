@@ -7,7 +7,48 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") 
 	GameState.anger_changed.connect(_on_anger_changed)
 	_on_anger_changed(GameState.anger_level)
+	GameState.meltdown_triggered.connect(_on_meltdown)
 
+func _on_meltdown():
+	GameState.play_gameover()
+	GameState.music_player.stop()
+	
+	var pieces: Array[Node2D] = []
+	var speeds: Array[float] = []
+	var spins: Array[float] = []
+	
+	var cam := get_viewport().get_camera_2d()
+	
+	var elapsed := 0.0
+	while elapsed < 1.5:
+		var dt := get_process_delta_time()
+		elapsed += dt
+		if cam:
+			cam.offset = Vector2(randf_range(-20, 20), randf_range(-20, 20))
+		await get_tree().process_frame
+	for node in get_tree().current_scene.get_children():
+		if node is TileMapLayer:
+			node.collision_enabled = false
+		if node is Node2D and node != self and not node.is_in_group("player"):
+			pieces.append(node)
+			speeds.append(randf_range(400.0, 800.0))
+			spins.append(randf_range(-4.0, 4.0))
+	
+	var fall_elapsed := 0.0
+	while fall_elapsed <1.0:
+		var dt := get_process_delta_time()
+		fall_elapsed += dt
+		for i in pieces.size():
+			if is_instance_valid(pieces[i]):
+				pieces[i].position.y += speeds[i] * dt
+				pieces[i].rotation += spins[i] * dt
+		await get_tree().process_frame
+
+	if cam:
+		cam.offset = Vector2.ZERO
+	GameState.is_reloading = false
+	get_tree().change_scene_to_file("res://gameover.tscn")
+			
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

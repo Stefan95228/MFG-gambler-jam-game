@@ -1,18 +1,48 @@
 extends Node
 signal live_changed(new_lives: int)
 signal anger_changed(new_anger: int)
+signal meltdown_triggered
 
 var lives: int = 3
 var anger_level: int = 1
 var current_level: int = 1
 var levels: Array[String] = [
-	"res://level_01.tscn",
-	"res://level_02.tscn",
-	"res://level_03.tscn",
-	"res://level_04.tscn",
-	"res://level_05.tscn"
+	"res://level_1.tscn",
+	"res://level_2.tscn",
+	"res://level_3.tscn",
+	"res://level_4.tscn",
+	"res://level_5.tscn"
 ]
 var is_reloading: bool = false
+
+var music_player: AudioStreamPlayer
+var click_player: AudioStreamPlayer
+var gameover_player: AudioStreamPlayer
+
+func _ready() -> void:
+	music_player = AudioStreamPlayer.new()
+	music_player.stream = preload("res://Assets/Sound/2026-12-10T11_15_58.224Z.wav")
+	music_player.volume_db = -23.0
+	add_child(music_player)
+	music_player.finished.connect(music_player.play)
+	
+
+	click_player = AudioStreamPlayer.new()
+	click_player.stream = preload("res://Assets/Sound/menu_click.mp3")
+	click_player.volume_db = 18.0
+	add_child(click_player)
+
+	gameover_player = AudioStreamPlayer.new()
+	gameover_player.stream = preload("res://Assets/Sound/2026-12-11T17_23_41.647Z.wav")
+	add_child(gameover_player)
+
+func play_click() -> void:
+	click_player.play()
+
+func play_gameover() -> void:
+	music_player.stop()
+	gameover_player.play()
+
 
 
 func _change_or_reload(path: String = "") -> void:
@@ -39,12 +69,9 @@ func lose_life() -> void:
 	anger_changed.emit(anger_level)
 
 	if lives <= 0 or anger_level >= 11:
-		lives = 3
-		live_changed.emit(lives)
-		anger_level = 1
-		anger_changed.emit(anger_level)
-		current_level = 1
-		call_deferred("_change_or_reload", levels[0])
+		meltdown_triggered.emit()
+		
+		
 	else:
 		call_deferred("_change_or_reload")
 
@@ -58,6 +85,7 @@ func complete_level() -> void:
 	live_changed.emit(lives)
 	anger_changed.emit(anger_level)
 	current_level += 1
+	save_game()
 
 	if current_level <= levels.size():
 		call_deferred("_change_or_reload", levels[current_level - 1])
@@ -68,3 +96,21 @@ func complete_level() -> void:
 		anger_level = 1
 		anger_changed.emit(anger_level)
 		call_deferred("_change_or_reload", levels[0])
+
+func save_game() -> void:
+	var config := ConfigFile.new()
+	config.set_value("progress", "level", current_level)
+	config.set_value("progress", "lives", lives)
+	config.set_value("progress", "anger", anger_level)
+	config.save("user://save.cfg")
+
+func load_game() -> bool:
+	var config := ConfigFile.new()
+	if config.load("user://save.cfg") != OK:
+		return false
+	current_level = config.get_value("progress", "level", 1)
+	lives = config.get_value("progress", "lives", 3)
+	anger_level = config.get_value("progress", "anger", 1)
+	live_changed.emit(lives)
+	anger_changed.emit(anger_level)
+	return true

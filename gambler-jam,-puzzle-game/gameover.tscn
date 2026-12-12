@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://rgnnx1poryec"]
+
+[ext_resource type="Script" uid="uid://cwajmwc6xpdsu" path="res://gameover.gd" id="1_4nh4k"]
+
+[node name="gameover" type="Control" unique_id=905971727]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4nh4k")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=646292732]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.5254902, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1058711316]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -11.5
+offset_right = 175.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
+text = "COMPANION MELTDOWN — CRANKED TO 11!"
+
+[node name="Button" type="Button" parent="." unique_id=2071374339]
+layout_mode = 0
+offset_left = 502.0
+offset_top = 384.0
+offset_right = 647.0
+offset_bottom = 415.0
+text = "Retry from level 1
+"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
