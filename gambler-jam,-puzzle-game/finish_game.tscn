@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bxtrw1cbtjlus"]
+
+[ext_resource type="Script" uid="uid://b7c50n8234jno" path="res://finish_game.gd" id="1_g5tna"]
+[ext_resource type="Texture2D" uid="uid://de08ewb4pmx4m" path="res://Assets/startscreen.PNG" id="2_6ivi6"]
+
+[node name="finish_game" type="Control" unique_id=413060234]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_g5tna")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1493262192]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -7.475
+anchor_top = -3.975
+anchor_right = 36.3
+anchor_bottom = 20.175
+offset_left = 300.0
+offset_top = 160.0
+offset_right = -300.0
+offset_bottom = -160.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_6ivi6")
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="." unique_id=193022684]
+layout_mode = 0
+offset_left = 502.0
+offset_top = 384.0
+offset_right = 647.0
+offset_bottom = 415.0
+text = "Restart from level 1
+"
+
+[node name="Label" type="Label" parent="." unique_id=69271473]
+layout_mode = 0
+offset_left = 509.0
+offset_top = 286.0
+offset_right = 656.0
+offset_bottom = 335.0
+text = "Game complete! 
+				Thanks for playing!"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

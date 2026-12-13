@@ -39,22 +39,19 @@ sources/0 = SubResource("TileSetAtlasSource_efxa6")
 [node name="Main" type="Node2D" unique_id=1561933601]
 
 [node name="spikes" parent="." unique_id=1220216877 instance=ExtResource("6_jiqp1")]
-position = Vector2(619, 349)
+position = Vector2(580, 312)
 
 [node name="spikes5" parent="." unique_id=1270723671 instance=ExtResource("6_jiqp1")]
-position = Vector2(179, 251)
+position = Vector2(197, 217)
 
 [node name="spikes2" parent="." unique_id=1121492482 instance=ExtResource("6_jiqp1")]
-position = Vector2(1117, 345)
-
-[node name="spikes4" parent="." unique_id=1233988244 instance=ExtResource("6_jiqp1")]
-position = Vector2(1853, 205)
+position = Vector2(1084, 315)
 
 [node name="spikes6" parent="." unique_id=7328403 instance=ExtResource("6_jiqp1")]
-position = Vector2(1755, 200)
+position = Vector2(1796, 167)
 
 [node name="spikes7" parent="." unique_id=32953004 instance=ExtResource("6_jiqp1")]
-position = Vector2(1658, 199)
+position = Vector2(1662, 168)
 
 [node name="Background" type="Node2D" parent="." unique_id=467757269]
 z_index = -10
@@ -96,9 +93,6 @@ position = Vector2(385, 226)
 [node name="Hazard" parent="." unique_id=1550488391 instance=ExtResource("5_o1mlc")]
 position = Vector2(769, 312)
 
-[node name="Hazard3" parent="." unique_id=1957536427 instance=ExtResource("5_o1mlc")]
-position = Vector2(2043, 306)
-
 [node name="Hazard2" parent="." unique_id=1543209732 instance=ExtResource("5_o1mlc")]
 position = Vector2(1261, 309)
 
@@ -110,7 +104,7 @@ scale = Vector2(3.2031255, 2.546875)
 position = Vector2(2513, 381)
 
 [node name="ExitDoor" parent="." unique_id=1994018484 instance=ExtResource("8_tkh5q")]
-position = Vector2(32, 331)
+position = Vector2(38, 328)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2139799570]
 scale = Vector2(3, 3)

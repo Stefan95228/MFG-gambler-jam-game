@@ -93,19 +93,19 @@ position = Vector2(474, 310)
 position = Vector2(1185, 311)
 
 [node name="spikes" parent="." unique_id=1220216877 instance=ExtResource("6_lj1an")]
-position = Vector2(792, 416)
+position = Vector2(800, 387)
 
 [node name="spikes2" parent="." unique_id=1270723671 instance=ExtResource("6_lj1an")]
-position = Vector2(582, 733)
+position = Vector2(599, 701)
 
 [node name="spikes3" parent="." unique_id=1057417162 instance=ExtResource("6_lj1an")]
-position = Vector2(1127, 727)
+position = Vector2(1131, 703)
 
 [node name="spikes4" parent="." unique_id=997686569 instance=ExtResource("6_lj1an")]
-position = Vector2(1667, 729)
+position = Vector2(1688, 701)
 
 [node name="spikes5" parent="." unique_id=1057493799 instance=ExtResource("6_lj1an")]
-position = Vector2(2187, 731)
+position = Vector2(2189, 698)
 
 [node name="Hazard4" parent="." unique_id=1412283470 instance=ExtResource("5_0yqnl")]
 position = Vector2(2179, 312)
@@ -118,7 +118,7 @@ scale = Vector2(3.2031255, 2.546875)
 position = Vector2(977, 444)
 
 [node name="ExitDoor" parent="." unique_id=1994018484 instance=ExtResource("8_2vyst")]
-position = Vector2(272, 764)
+position = Vector2(274, 759)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2139799570]
 scale = Vector2(3, 3)

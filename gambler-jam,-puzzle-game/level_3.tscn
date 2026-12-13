@@ -73,13 +73,13 @@ texture = ExtResource("3_ghrvs")
 centered = false
 
 [node name="spikes" parent="." unique_id=1220216877 instance=ExtResource("5_833wy")]
-position = Vector2(1526, 342)
+position = Vector2(1538, 312)
 
 [node name="spikes2" parent="." unique_id=1270723671 instance=ExtResource("5_833wy")]
-position = Vector2(2249, 202)
+position = Vector2(2266, 167)
 
 [node name="spikes3" parent="." unique_id=652198894 instance=ExtResource("5_833wy")]
-position = Vector2(246, 346)
+position = Vector2(247, 312)
 
 [node name="Player" parent="." unique_id=1859754852 instance=ExtResource("4_jvy75")]
 position = Vector2(114, 324)
@@ -98,7 +98,7 @@ scale = Vector2(3.2031255, 2.546875)
 position = Vector2(1355, 471)
 
 [node name="ExitDoor" parent="." unique_id=1994018484 instance=ExtResource("8_m8gss")]
-position = Vector2(2512, 237)
+position = Vector2(2512, 232.32)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2139799570]
 scale = Vector2(3, 3)

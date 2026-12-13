@@ -55,7 +55,7 @@ func _change_or_reload(path: String = "") -> void:
 
 
 func get_speed_multiplier() -> float:
-	return 1.0 + (current_level - 1) * 0.35
+	return 1.0 + (current_level - 1) * 0.25
 
 
 func lose_life() -> void:
@@ -81,6 +81,11 @@ func complete_level() -> void:
 		return
 	is_reloading = true
 
+	var current_path := get_tree().current_scene.scene_file_path
+	var idx := levels.find(current_path)
+	if idx != -1:
+		current_level = idx + 1
+
 	lives += 1
 	live_changed.emit(lives)
 	anger_changed.emit(anger_level)
@@ -95,7 +100,8 @@ func complete_level() -> void:
 		live_changed.emit(lives)
 		anger_level = 1
 		anger_changed.emit(anger_level)
-		call_deferred("_change_or_reload", levels[0])
+		save_game()
+		call_deferred("_change_or_reload", "res://finish_game.tscn")
 
 func save_game() -> void:
 	var config := ConfigFile.new()

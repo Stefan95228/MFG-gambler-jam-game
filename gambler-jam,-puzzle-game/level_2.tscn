@@ -88,7 +88,7 @@ scale = Vector2(3.2031255, 2.546875)
 position = Vector2(1986, 447)
 
 [node name="ExitDoor" parent="." unique_id=1994018484 instance=ExtResource("8_jcnlr")]
-position = Vector2(2516, 381)
+position = Vector2(2530, 376)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2139799570]
 scale = Vector2(3, 3)
