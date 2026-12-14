@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cpi33yr6wpxd8"]
 
 [ext_resource type="Texture2D" uid="uid://cjcji0j3y6shr" path="res://Assets/rock.png" id="1_abov3"]
+[ext_resource type="Script" uid="uid://16sb1a04sigu" path="res://push_block.gd" id="1_jmvaw"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ucixa"]
 friction = 0.1
@@ -13,6 +14,7 @@ collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_ucixa")
 lock_rotation = true
 linear_damp = 4.0
+script = ExtResource("1_jmvaw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1989330304]
 position = Vector2(3, -34)
@@ -22,3 +24,11 @@ texture = ExtResource("1_abov3")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=905694363]
 position = Vector2(0, 9)
 shape = SubResource("RectangleShape2D_kdqij")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=816308129]
+position = Vector2(0, 12)
+target_position = Vector2(45, 0)
+
+[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=1017844388]
+position = Vector2(0, 12)
+target_position = Vector2(-45, 0)

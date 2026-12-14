@@ -95,7 +95,7 @@ position = Vector2(783.00006, 337.00003)
 scale = Vector2(3.2031255, 2.546875)
 
 [node name="FloorSwitch" parent="." unique_id=1943997512 instance=ExtResource("7_joegk")]
-position = Vector2(1355, 471)
+position = Vector2(1316, 475)
 
 [node name="ExitDoor" parent="." unique_id=1994018484 instance=ExtResource("8_m8gss")]
 position = Vector2(2512, 232.32)
