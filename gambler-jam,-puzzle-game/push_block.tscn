@@ -11,7 +11,6 @@ size = Vector2(60, 42)
 
 [node name="push_block" type="RigidBody2D" unique_id=36333414 groups=["push_block"]]
 collision_layer = 2
-collision_mask = 3
 physics_material_override = SubResource("PhysicsMaterial_ucixa")
 lock_rotation = true
 linear_damp = 4.0
