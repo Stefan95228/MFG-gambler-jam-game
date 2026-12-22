@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dq23hxti5xom3" path="res://Assets/goblin.png" id="2_scxj1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ucixa"]
-size = Vector2(58, 82)
+size = Vector2(17, 62)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hnhvq"]
 atlas = ExtResource("2_scxj1")
@@ -48,7 +48,7 @@ collision_mask = 3
 script = ExtResource("1_0qld2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1424066922]
-position = Vector2(-1, 56)
+position = Vector2(-1.5, 39)
 shape = SubResource("RectangleShape2D_ucixa")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1028993150]

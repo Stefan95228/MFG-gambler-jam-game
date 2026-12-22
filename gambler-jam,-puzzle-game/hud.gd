@@ -6,15 +6,15 @@ extends CanvasLayer
 
 var quotes: Array[String] = [
 	"Hey! Listen! Push the block onto the switch.",
-	"Careful around that patrol hazard!",
-	"Okay, minor slip-up. Focus!",
-	"HEY! Are you even looking where you're walking?!",
-	"Stop feeding my patience to the traps!",
-	"Seriously?! That obstacle moves in a straight line!",
-	"My wings are literally steaming right now!!",
-	"I'M WARNING YOU—ONE MORE MISTAKE!!",
-	"ARE YOU DOING THIS ON PURPOSE?!",
-	"I AM ONE PIXEL AWAY FROM LOSING IT!!",
+	"-",
+	"Okay, minor slip-up keep going!",
+	"-",
+	"Stop you're starting to annoy me",
+	"-",
+	"How STUPID are you! I'am reaching 100°C",
+	"-",
+	"HOW THE HECK HAVE YOU STILL NOT BEATEN THE LEVEL!",
+	"-",
 	"THAT'S IT—CRANKED TO 11!! MELTDOWN!!"
 ]
 
